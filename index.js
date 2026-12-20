@@ -84,47 +84,47 @@ class Vehicle {
     this.type = type;
     Vehicle.vehicleTypes[type] = (Vehicle.vehicleTypes[type] ?? 0) + 1;
   }
-
+  
   accelerate(value) {
     const resultSpeed = this.speed + value;
-
+    
     if (resultSpeed > this.#maxSpeed) {
       console.warn('You reach speed limit. Speed is not changed.');
       return;
     }
-
+    
     this.speed = resultSpeed;
   }
-
+  
   brake(value) {
     if (typeof value !== "number" || !(value > 0)) {
       console.warn("Brake value must be a positive number.");
       return;
     }
-
+    
     this.speed = Math.max(0, this.speed - value);
   }
-
+  
   showInfo() {
     console.log(`${this.brand} ${this.model} (${this.year}), speed: ${this.speed} km/h`);
   }
-
+  
   static vehicleTypes = {};
-
+  
   static getVehicleCount(type) {
     return Vehicle.vehicleTypes[type] ?? 0;
   }
-
+  
   get vehicleAge() {
     return 2026 - this.year;
   }
-
+  
   set productionYear(newYear) {
     if (!Number.isInteger(newYear) || newYear <= 0 || newYear > 2026) {
       console.warn("Year must be an integer from 1 to 2026. Production year not updated.");
       return;
     }
-
+    
     this.year = newYear;
   }
 }
@@ -173,12 +173,12 @@ class Car extends Vehicle {
     this.fuelType = fuelType;
     this.numberOfDoors = numberOfDoors;
   }
-
+  
   showInfo() {
     super.showInfo();
     console.log(`Fuel: ${this.fuelType}, doors: ${this.numberOfDoors}`);
   }
-
+  
   honk() {
     console.log(`${this.brand} says: beep-beep???`);
   }
@@ -196,16 +196,16 @@ class ElectricCar extends Car {
     this.batteryCapacity = batteryCapacity;
     this.batteryLevel = batteryLevel;
   }
-
+  
   chargeBattery(value) {
-    if (value <= 0) {
+    if (!Number.isFinite(value) || value <= 0) {
       console.warn("Entered value must be a positive number. Battery level is not changed.");
       return;
     }
-
+    
     this.batteryLevel = Math.min(100, this.batteryLevel + value);
   }
-
+  
   showInfo() {
     super.showInfo();
     console.log(`Battery capacity: ${this.batteryCapacity}, Battery level: ${this.batteryLevel}%`);
@@ -229,16 +229,16 @@ class Motorcycle extends Vehicle {
     super(motoData);
     this.hasSidecar = hasSidecar;
   }
-
+  
   accelerate(value) {
     console.log(`Motorcycle is accelerating!`);
     super.accelerate(value);
   }
-
+  
   wheelie() {
     console.log('You performed a stunt');
   }
-
+  
   showInfo() {
     super.showInfo();
     console.log(`Motorcycle ${this.brand} has sidecar? ${this.hasSidecar ? 'yes' : 'no'}`);
