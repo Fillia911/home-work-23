@@ -97,6 +97,11 @@ class Vehicle {
   }
 
   brake(value) {
+    if (value <= 0) {
+      console.warn("Entered value must be a positive number. Speed is not changed.");
+      return;
+    };
+    
     const resultSpeed = this.speed - value;
 
     this.speed = resultSpeed >= 0 ? resultSpeed : 0;
@@ -117,8 +122,8 @@ class Vehicle {
   }
 
   set productionYear(newYear) {
-    if (typeof newYear !== 'number' || newYear > 2026) {
-      console.warn('Entered value must be number and less than 2026. Production year stay not updated.');
+    if (!Number.isInteger(newYear) || newYear <= 0 || newYear > 2026) {
+      console.warn("Year must be an integer from 1 to 2026. Production year not updated.");
       return;
     }
 
@@ -195,9 +200,12 @@ class ElectricCar extends Car {
   }
 
   chargeBattery(value) {
-    const resultLevel = this.batteryLevel + value;
+    if (value <= 0) {
+      console.warn("Entered value must be a positive number. Battery level is not changed.");
+      return;
+    };
 
-    this.batteryLevel = resultLevel > 100 ? this.batteryLevel : resultLevel; 
+    this.batteryLevel = Math.min(100, this.batteryLevel + value);
   }
 
   showInfo() {
