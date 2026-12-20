@@ -97,14 +97,12 @@ class Vehicle {
   }
 
   brake(value) {
-    if (value <= 0) {
-      console.warn("Entered value must be a positive number. Speed is not changed.");
+    if (typeof value !== "number" || !(value > 0)) {
+      console.warn("Brake value must be a positive number.");
       return;
-    };
-    
-    const resultSpeed = this.speed - value;
+    }
 
-    this.speed = resultSpeed >= 0 ? resultSpeed : 0;
+    this.speed = Math.max(0, this.speed - value);
   }
 
   showInfo() {
@@ -141,7 +139,7 @@ console.log('Accelerate speed - ' + vehicle1.speed);
 vehicle1.accelerate(150);
 console.log('Accelerate speed - ' + vehicle1.speed);
 
-vehicle1.brake(50);
+vehicle1.brake(51);
 console.log('Brake speed - ' + vehicle1.speed);
 
 vehicle1.showInfo();
@@ -203,7 +201,7 @@ class ElectricCar extends Car {
     if (value <= 0) {
       console.warn("Entered value must be a positive number. Battery level is not changed.");
       return;
-    };
+    }
 
     this.batteryLevel = Math.min(100, this.batteryLevel + value);
   }
